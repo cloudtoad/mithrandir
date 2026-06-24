@@ -1,0 +1,15 @@
+[Unit]
+Description=mithrandir background rollup worker (claude transcript watcher)
+After=default.target
+
+[Service]
+Type=simple
+# @BINDIR@ is substituted with the install venv's bin dir by `mithrandir init`.
+ExecStart=@BINDIR@/mithrandir-daemon
+Restart=on-failure
+RestartSec=10
+# Inherit a login-like PATH so the fold worker can find the `claude` binary.
+Environment=PATH=@BINDIR@:%h/.local/bin:%h/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target

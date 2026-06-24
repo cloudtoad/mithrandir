@@ -1,0 +1,12 @@
+[Unit]
+Description=mithrandir drift audit (full re-fold of recently-active projects)
+After=default.target
+
+[Service]
+Type=oneshot
+# Full re-fold (thread + cognition) of projects active in the last 2 days, correcting
+# drift accumulated by incremental folds. Takes the shared rollup lock, so it
+# serializes with the mithrandir-daemon. Run by mithrandir-audit.timer.
+# @BINDIR@ is substituted by `mithrandir init`.
+ExecStart=@BINDIR@/mithrandir-audit --verbose
+Environment=PATH=@BINDIR@:%h/.local/bin:%h/bin:/usr/local/bin:/usr/bin:/bin

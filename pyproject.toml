@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mithrandir"
+version = "0.1.0"
+description = "Background conversational memory for Claude Code — transcript ingest daemon, SQLite store, incremental thread + cognition rollups, MCP server, and SessionStart hook."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [{ name = "cloudtoad" }]
+keywords = ["claude", "claude-code", "mcp", "memory", "rollup"]
+dependencies = [
+    "tiktoken>=0.12,<1",   # rollup slice budgeting + history token counting
+    "mcp>=1.2,<2",         # MCP server (FastMCP / stdio)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+mithrandir        = "mithrandir.cli:main"
+mithrandir-daemon = "mithrandir.ingest.daemon:main"
+mithrandir-mcp    = "mithrandir.serve.mcp_server:main"
+mithrandir-hook   = "mithrandir.serve.hook:main"
+mithrandir-rollup = "mithrandir.ingest.rollup:main"
+mithrandir-audit  = "mithrandir.ingest.audit:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mithrandir", "mithrandir.*"]
+
+[tool.setuptools.package-data]
+"mithrandir.prompts" = ["*.md"]
+"mithrandir.data.systemd" = ["*.service", "*.timer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

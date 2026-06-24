@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+*.egg
+.pytest_cache/
+.venv/
+venv/
+# Runtime data must never be committed — the store is per-install user data.
+*.db
+*.db-wal
+*.db-shm
